@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Groceries">
+  <meta name="theme-color" content="#f5f9ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#231528" media="(prefers-color-scheme: dark)">
+  <title>Groceries</title>
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript>This list needs JavaScript turned on.</noscript>
+
+  <!-- Sign-in screen (only used once the shared list is connected) -->
+  <main id="signin" hidden>
+    <h1>Groceries</h1>
+    <form id="signin-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="signin-error" class="error" role="alert"></p>
+      <button class="primary">Sign in</button>
+    </form>
+  </main>
+
+  <!-- The list -->
+  <div id="app" hidden>
+    <header>
+      <div class="title-row">
+        <h1>Groceries</h1>
+        <button id="signout" class="plain" hidden>Sign out</button>
+      </div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <nav id="stores" aria-label="Stores"></nav>
+      <form id="add-form">
+        <input id="add-name" aria-label="Find or add an item" placeholder="Find or add an item" autocomplete="off" enterkeyhint="done" maxlength="80">
+        <button class="primary">Add</button>
+      </form>
+    </header>
+    <main>
+      <section aria-labelledby="needed-title">
+        <h2 id="needed-title">Needed <span id="needed-count"></span></h2>
+        <ul id="needed"></ul>
+        <p id="needed-empty" class="empty"></p>
+      </section>
+      <section id="other-section" aria-labelledby="other-title">
+        <h2 id="other-title">Not needed</h2>
+        <ul id="other"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit an item -->
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <h2 id="editor-title">Edit item</h2>
+      <div class="photo-row">
+        <div id="edit-photo" class="photo"></div>
+        <div>
+          <label class="file-button">Choose photo<input id="photo-input" type="file" accept="image/*"></label>
+          <button type="button" id="photo-remove" class="plain">Remove photo</button>
+        </div>
+      </div>
+      <label>Name <input name="name" required maxlength="80" autocomplete="off"></label>
+      <label>Note <input name="note" maxlength="200" autocomplete="off" placeholder="Brand, size, ripeness"></label>
+      <fieldset>
+        <legend>Stores</legend>
+        <div id="edit-stores"></div>
+        <p class="hint">Leave all unselected to show it at every store.</p>
+      </fieldset>
+      <p id="edit-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button class="primary">Save</button>
+        <button type="button" id="edit-cancel" class="plain">Cancel</button>
+        <button type="button" id="edit-delete" class="plain danger">Delete item</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
