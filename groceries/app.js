@@ -1,4 +1,4 @@
-import { firebaseConfig, logoKey } from "./config.js";
+import { firebaseConfig, logoKey } from "./config.js?v=8";
 
 // Change this list to add or remove stores. They always show alphabetically.
 // Each store's web address is used to look up its logo.
