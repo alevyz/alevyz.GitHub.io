@@ -1,6 +1,6 @@
 {
-  "name": "Groceries",
-  "short_name": "Groceries",
+  "name": "Aisle Be Back",
+  "short_name": "Aisle Be Back",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
