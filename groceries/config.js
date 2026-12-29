@@ -12,4 +12,4 @@ export const firebaseConfig = {
 
 // Your Logo.dev publishable key (starts with pk_). It is safe to be public.
 // While this is empty, the page shows store names instead of logos.
-export const logoKey = "";
+export const logoKey = "pk_X_dvGVgHQ4SEDWfaI-rV4A";
