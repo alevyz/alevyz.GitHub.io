@@ -47,11 +47,21 @@ h2 { font-size: 1.25rem; margin: 0; }
 
 /* Store buttons, fixed to the bottom of the screen */
 #stores { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem max(.75rem, calc(50% - 20rem)) calc(.6rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
-#stores button { flex: 1 0 auto; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--soft); border-radius: 1.4rem; background: none; font-size: 1rem; }
+#stores button { position: relative; flex: 1 0 auto; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--soft); border-radius: 1.4rem; background: none; font-size: 1rem; }
 #stores button[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); font-weight: 700; }
-#stores span { font-variant-numeric: tabular-nums; color: var(--beet); font-weight: 700; margin-left: .35rem; }
-#stores span:empty { display: none; }
-#stores button[aria-pressed="true"] span { color: inherit; }
+#stores .count { font-variant-numeric: tabular-nums; color: var(--beet); font-weight: 700; margin-left: .35rem; }
+#stores .count:empty { display: none; }
+#stores button[aria-pressed="true"] .count { color: inherit; }
+
+/* Store logos */
+.logo { display: block; width: 1.75rem; height: 1.75rem; object-fit: contain; background: #fff; border-radius: .4rem; }
+#stores button:has(.logo) { flex: 1 1 3rem; min-height: 3.5rem; padding: 0; border-radius: .9rem; display: grid; place-items: center; }
+#stores .logo { width: 2.5rem; height: 2.5rem; border-radius: .55rem; }
+#stores:has(.logo) button:not(:has(.logo)) { min-height: 3.5rem; border-radius: .9rem; }
+#stores .logo ~ .count { position: absolute; top: -.35rem; right: -.2rem; min-width: 1.35rem; margin: 0; padding: 0 .3rem; border-radius: 1rem; background: var(--beet); color: var(--surface); font-size: .875rem; line-height: 1.35rem; }
+#stores button[aria-pressed="true"] .logo ~ .count { color: var(--surface); }
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin-top: .25rem; }
+.where .store-name:not(:last-child)::after { content: ","; }
 
 /* Inputs and buttons */
 input:not([type="file"]):not([type="checkbox"]) { width: 100%; min-height: 2.875rem; padding: .5rem .8rem; background: var(--surface); border: 1px solid var(--soft); border-radius: .6rem; }

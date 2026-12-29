@@ -1,7 +1,14 @@
-import { firebaseConfig } from "./config.js";
+import { firebaseConfig, logoKey } from "./config.js";
 
 // Change this list to add or remove stores. They always show alphabetically.
-const STORES = ["Berkeley Bowl", "Safeway", "Trader Joe's", "Whole Foods"].sort();
+// Each store's web address is used to look up its logo.
+const STORE_SITES = {
+  "Berkeley Bowl": "berkeleybowl.com",
+  "Safeway": "safeway.com",
+  "Trader Joe's": "traderjoes.com",
+  "Whole Foods": "wholefoodsmarket.com",
+};
+const STORES = Object.keys(STORE_SITES).sort();
 
 const FIREBASE = "https://www.gstatic.com/firebasejs/13.5.1";
 const $ = (id) => document.getElementById(id);
@@ -155,6 +162,21 @@ function fillPhoto(box, name, photo) {
   }
 }
 
+// Shows a store's logo, or its name if there's no logo to show.
+const noLogo = new Set();
+function storeLabel(name) {
+  const site = STORE_SITES[name];
+  if (!logoKey || !site || noLogo.has(name)) return element("span", "store-name", name);
+  const img = element("img", "logo");
+  img.alt = name;
+  img.src = `https://img.logo.dev/${site}?token=${encodeURIComponent(logoKey)}&size=64&retina=true&format=webp&fallback=404`;
+  img.onerror = () => {
+    noLogo.add(name);
+    img.replaceWith(element("span", "store-name", name));
+  };
+  return img;
+}
+
 function row(item) {
   const li = element("li");
   li.dataset.id = item.id;
@@ -169,7 +191,9 @@ function row(item) {
   words.append(element("span", "name", item.name));
   if (item.note) words.append(element("span", "detail", item.note));
   if (item.needed && store === "All" && item.stores.length) {
-    words.append(element("span", "detail", [...item.stores].sort().join(", ")));
+    const where = element("span", "detail where");
+    where.append(...[...item.stores].sort().map(storeLabel));
+    words.append(where);
   }
   open.append(photo, words);
   open.onclick = () => openEditor(item);
@@ -212,10 +236,11 @@ function render() {
 
   if (!$("stores").children.length) {
     for (const name of ["All", ...STORES]) {
-      const tab = element("button", "", name);
+      const tab = element("button");
+      tab.append(storeLabel(name));
       tab.type = "button";
       tab.dataset.store = name;
-      tab.append(element("span"));
+      tab.append(element("span", "count"));
       tab.onclick = () => { store = name; render(); window.scrollTo(0, 0); };
       $("stores").append(tab);
     }
@@ -223,7 +248,7 @@ function render() {
   for (const tab of $("stores").children) {
     const count = items.filter((i) => i.needed && atStore(i, tab.dataset.store)).length;
     tab.setAttribute("aria-pressed", String(tab.dataset.store === store));
-    tab.querySelector("span").textContent = count || "";
+    tab.querySelector(".count").textContent = count || "";
   }
 
   const search = $("add-name").value.trim().toLowerCase();

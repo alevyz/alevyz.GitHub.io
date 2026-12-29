@@ -9,3 +9,7 @@ export const firebaseConfig = {
   messagingSenderId: "937431904034",
   appId: "1:937431904034:web:34b6d6d85f3b10ee15ff7b",
 };
+
+// Your Logo.dev publishable key (starts with pk_). It is safe to be public.
+// While this is empty, the page shows store names instead of logos.
+export const logoKey = "";
