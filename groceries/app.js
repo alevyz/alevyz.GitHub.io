@@ -1,7 +1,7 @@
 import { firebaseConfig } from "./config.js";
 
-// Change this list to add or remove stores.
-const STORES = ["Whole Foods", "Safeway", "Berkeley Bowl", "Trader Joe's"];
+// Change this list to add or remove stores. They always show alphabetically.
+const STORES = ["Berkeley Bowl", "Safeway", "Trader Joe's", "Whole Foods"].sort();
 
 const FIREBASE = "https://www.gstatic.com/firebasejs/13.5.1";
 const $ = (id) => document.getElementById(id);
@@ -169,7 +169,7 @@ function row(item) {
   words.append(element("span", "name", item.name));
   if (item.note) words.append(element("span", "detail", item.note));
   if (item.needed && store === "All" && item.stores.length) {
-    words.append(element("span", "detail", item.stores.join(", ")));
+    words.append(element("span", "detail", [...item.stores].sort().join(", ")));
   }
   open.append(photo, words);
   open.onclick = () => openEditor(item);
