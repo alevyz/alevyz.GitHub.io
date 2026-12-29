@@ -60,7 +60,7 @@ h2 { font-size: 1.25rem; margin: 0; }
 #stores:has(.logo) button:not(:has(.logo)) { min-height: 3.5rem; border-radius: .9rem; }
 #stores .logo ~ .count { position: absolute; top: -.35rem; right: -.2rem; min-width: 1.35rem; margin: 0; padding: 0 .3rem; border-radius: 1rem; background: var(--beet); color: var(--surface); font-size: .875rem; line-height: 1.35rem; }
 #stores button[aria-pressed="true"] .logo ~ .count { color: var(--surface); }
-.where { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin-top: .25rem; }
+.detail.where { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin-top: .25rem; }
 .where .store-name:not(:last-child)::after { content: ","; }
 
 /* Inputs and buttons */
