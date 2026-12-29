@@ -216,7 +216,7 @@ function render() {
       tab.type = "button";
       tab.dataset.store = name;
       tab.append(element("span"));
-      tab.onclick = () => { store = name; render(); };
+      tab.onclick = () => { store = name; render(); window.scrollTo(0, 0); };
       $("stores").append(tab);
     }
   }
@@ -378,6 +378,11 @@ async function shrink(file) {
     URL.revokeObjectURL(url);
   }
 }
+
+// Leaves room for the store buttons, however many rows they take.
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--bar", `${$("stores").offsetHeight}px`);
+}).observe($("stores"));
 
 /* ---------- Start ---------- */
 
