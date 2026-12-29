@@ -1,4 +1,11 @@
-// Paste your Firebase web app settings here to turn on the shared list.
-// While this is null, the page runs in practice mode on one phone only.
+// Connects the page to your Firebase project.
 // These settings are safe to be public. Your database rules protect the list.
-export const firebaseConfig = null;
+// To go back to practice mode, change this to: export const firebaseConfig = null;
+export const firebaseConfig = {
+  apiKey: "AIzaSyBUsdVbMFiED-CgoYueN_XjJeGr1iWXVZ8",
+  authDomain: "aisle-be-back-8ac20.firebaseapp.com",
+  projectId: "aisle-be-back-8ac20",
+  storageBucket: "aisle-be-back-8ac20.firebasestorage.app",
+  messagingSenderId: "937431904034",
+  appId: "1:937431904034:web:34b6d6d85f3b10ee15ff7b",
+};
