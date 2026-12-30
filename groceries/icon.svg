@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background -->
+  <rect width="100" height="100" fill="#14284b"/>
+  <g transform="translate(50 50) scale(.88) translate(-47 -56)">
+    <!-- Oranges (the eyes) -->
+    <g fill="#ec8a4f"><circle cx="44" cy="37" r="8.5"/><circle cx="65" cy="37" r="8.5"/></g>
+    <!-- Cart (the smile), frame and wheels -->
+    <g fill="none" stroke="#fff3e2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 24h9l5 16C30 74 76 74 84 38" stroke-width="8"/>
+      <path d="M34 62l-4 11h45" stroke-width="5.5"/>
+    </g>
+    <g fill="#fff3e2"><circle cx="38" cy="85" r="6.5"/><circle cx="70" cy="85" r="6.5"/></g>
+    <g fill="#14284b"><circle cx="38" cy="85" r="2.3"/><circle cx="70" cy="85" r="2.3"/></g>
+  </g>
+</svg>
