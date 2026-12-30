@@ -1,25 +1,27 @@
-/* Sea glass colors. The app always starts light; the moon button turns on dark. */
+/* Navy and orange colors. The app always starts light; the moon button turns on dark. */
 :root {
   color-scheme: light;
-  --page: #eef6f5;
+  --page: #fdf6ec;
   --surface: #ffffff;
-  --ink: #10302f;
-  --soft: #3b5756;
-  --line: #c3d9d6;
-  --main: #0f5552;
-  --on-main: #ffffff;
-  --accent: #7e3410;
+  --ink: #14284b;
+  --soft: #45526b;
+  --line: #e6dac8;
+  --main: #14284b;
+  --on-main: #fff3e2;
+  --accent: #873a08;
+  --badge: #f29a62;
+  --on-badge: #0d1c38;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0e2423;
-  --surface: #17312f;
-  --ink: #e8f4f2;
-  --soft: #a9c4c1;
-  --line: #2c4b48;
-  --main: #7fd0c7;
-  --on-main: #0b2221;
-  --accent: #f2b08a;
+  --page: #0d1a31;
+  --surface: #172848;
+  --ink: #fff3e2;
+  --soft: #bcc6d9;
+  --line: #2d4066;
+  --main: #f29a62;
+  --on-main: #0d1c38;
+  --accent: #f7ab79;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -62,8 +64,8 @@ h2 { font-size: 1.25rem; margin: 0; }
 #stores button:has(.logo) { flex: 1 1 3rem; min-height: 3.5rem; padding: 0; border-radius: .9rem; display: grid; place-items: center; }
 #stores .logo { width: 2.5rem; height: 2.5rem; border-radius: .55rem; }
 #stores:has(.logo) button:not(:has(.logo)) { min-height: 3.5rem; border-radius: .9rem; }
-#stores .logo ~ .count { position: absolute; top: -.35rem; right: -.2rem; min-width: 1.35rem; margin: 0; padding: 0 .3rem; border-radius: 1rem; background: var(--accent); color: var(--surface); font-size: .875rem; line-height: 1.35rem; }
-#stores button[aria-pressed="true"] .logo ~ .count { color: var(--surface); }
+#stores .logo ~ .count { position: absolute; top: -.35rem; right: -.2rem; min-width: 1.35rem; margin: 0; padding: 0 .3rem; border-radius: 1rem; background: var(--badge); color: var(--on-badge); font-size: .875rem; line-height: 1.35rem; }
+#stores button[aria-pressed="true"] .logo ~ .count { color: var(--on-badge); }
 .detail.where { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin-top: .25rem; }
 .where .store-name:not(:last-child)::after { content: ","; }
 
@@ -108,7 +110,7 @@ form label input { font-weight: 400; }
 #signin-form, #edit-form { display: grid; gap: 1rem; }
 #signin-form { margin-top: 1.5rem; }
 dialog { width: min(100%, 34rem); max-width: none; max-height: 92dvh; margin: auto auto 0; padding: 1.25rem 1rem calc(1rem + env(safe-area-inset-bottom)); border: 0; border-radius: 1.25rem 1.25rem 0 0; background: var(--page); color: var(--ink); overflow-y: auto; }
-dialog::backdrop { background: rgb(8 28 27 / .55); }
+dialog::backdrop { background: rgb(13 26 49 / .55); }
 .photo-row { display: flex; gap: 1rem; align-items: center; }
 #edit-photo { width: 7rem; height: 7rem; flex: none; font-size: 2.5rem; }
 .file-button { display: inline-grid; place-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--main); border-radius: .6rem; color: var(--main); position: relative; }

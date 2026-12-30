@@ -1,4 +1,4 @@
-import { firebaseConfig, logoKey } from "./config.js?v=10";
+import { firebaseConfig, logoKey } from "./config.js?v=12";
 
 // Change this list to add or remove stores. They always show alphabetically.
 // Each store's web address is used to look up its logo.
@@ -415,7 +415,7 @@ new ResizeObserver(() => {
 function setDark(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   $("theme").setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#0e2423" : "#eef6f5";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0d1a31" : "#fdf6ec";
 }
 $("theme").onclick = () => setDark(document.documentElement.dataset.theme !== "dark");
 // Also start light when the browser brings back a page it kept in memory.
